@@ -7,6 +7,65 @@
   // 1. Título de la página
   document.title = cfg.tituloPagina || "Mis Quince Años";
 
+  // 1.5 MODAL INICIAL: SOLO ADULTOS (aparece al abrir la invitación)
+  const adultosModal = document.getElementById("adultos-modal");
+  const amBgImg = document.getElementById("am-bg-img");
+  const amBadge = document.getElementById("am-badge");
+  const amTitulo = document.getElementById("am-titulo");
+  const amSubtitulo = document.getElementById("am-subtitulo");
+  const amMensaje = document.getElementById("am-mensaje");
+  const amBtnLabel = document.getElementById("am-btn-label");
+  const amContinueBtn = document.getElementById("am-continue-btn");
+
+  const avisoCfg = cfg.avisoAdultos || { activo: true };
+  const entryModalEnabled = Boolean(adultosModal && avisoCfg.activo !== false);
+  let onEntryModalContinue = null;
+
+  if (adultosModal) {
+    if (entryModalEnabled) {
+      if (amBgImg && avisoCfg.imagenFondo) amBgImg.src = avisoCfg.imagenFondo;
+      if (amBadge && avisoCfg.etiqueta) amBadge.textContent = avisoCfg.etiqueta;
+      if (amTitulo && avisoCfg.titulo) amTitulo.textContent = avisoCfg.titulo;
+      if (amSubtitulo && avisoCfg.subtitulo) amSubtitulo.textContent = avisoCfg.subtitulo;
+      if (amMensaje && avisoCfg.mensaje) amMensaje.textContent = avisoCfg.mensaje;
+      if (amBtnLabel && avisoCfg.textoBoton) amBtnLabel.textContent = avisoCfg.textoBoton;
+
+      adultosModal.hidden = false;
+      document.body.classList.add("has-entry-modal");
+      window.scrollTo(0, 0);
+
+      let isClosingEntry = false;
+      const closeEntryModal = () => {
+        if (isClosingEntry) return;
+        isClosingEntry = true;
+
+        // Inicia la música sincronizada con el gesto del botón "Continuar"
+        if (typeof onEntryModalContinue === "function") {
+          onEntryModalContinue();
+        }
+
+        adultosModal.classList.add("is-closing");
+
+        // Libera el scroll y dispara la animación de entrada de la portada
+        setTimeout(() => {
+          document.body.classList.remove("has-entry-modal");
+        }, 120);
+
+        setTimeout(() => {
+          adultosModal.hidden = true;
+          adultosModal.classList.remove("is-closing");
+        }, 440);
+      };
+
+      if (amContinueBtn) {
+        amContinueBtn.addEventListener("click", closeEntryModal);
+      }
+    } else {
+      adultosModal.hidden = true;
+      document.body.classList.remove("has-entry-modal");
+    }
+  }
+
   // 2. SECCIÓN 0: Portada + Reproductor de audio automático (00:00 - 01:26)
   const portadaBg = document.getElementById("portada-bg-img");
   const portadaNombre = document.getElementById("portada-nombre");
@@ -185,7 +244,17 @@
       }
     }
 
-    if (document.readyState === "complete") {
+    if (entryModalEnabled) {
+      // Espera al clic en "Continuar" del modal inicial para arrancar la música con gesto válido en iOS/Android
+      onEntryModalContinue = () => {
+        if (!userPaused && bgAudio.paused) {
+          bgAudio.currentTime = startSec;
+          bgAudio.volume = 1;
+          bgAudio.play().then(syncPlayerUI).catch(() => {});
+        }
+      };
+      syncPlayerUI();
+    } else if (document.readyState === "complete") {
       attemptAutoplay();
     } else {
       window.addEventListener("load", attemptAutoplay, { once: true });

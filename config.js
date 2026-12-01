@@ -7,6 +7,18 @@ window.INVITACION_CONFIG = {
   // Título de la pestaña del navegador
   tituloPagina: "Mis Quince Años - Hellen Lucero",
 
+  // MODAL DE BIENVENIDA (SOLO ADULTOS) — Aparece al abrir la invitación
+  avisoAdultos: {
+    activo: true,
+    imagenFondo: "assets/media/regalo-modal-fondo.jpg",
+    etiqueta: "Solo Adultos",
+    titulo: "Hellen Lucero",
+    subtitulo: "Mis XV Años",
+    mensaje:
+      "Esa noche los pequeños descansan y los grandes bailan. Te agradecemos que dejes a los peques en casa.",
+    textoBoton: "Continuar",
+  },
+
   // SECCIÓN 1: Portada (Océano, perlas y medusa)
   portada: {
     nombreLineas: ["Hellen", "Lucero"],
