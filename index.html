@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es-ES" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mis Quince Años - Hellen Lucero</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/favicon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="invitacion-wrapper" aria-label="Invitación de Mis Quince Años">
+      <!-- ==================== SECCIÓN 0: PORTADA ==================== -->
+      <section class="seccion sec-portada" id="sec-portada" aria-label="Portada">
+        <div class="crop-box portada-bg">
+          <img id="portada-bg-img" src="assets/media/portada-oceano.jpg" alt="" />
+        </div>
+
+        <h1 class="portada-nombre anim-hero-1" id="portada-nombre">
+          <span>Hellen</span>
+          <span>Lucero</span>
+        </h1>
+
+        <p class="portada-subtitulo anim-hero-2" id="portada-subtitulo">Mis xv Años</p>
+
+        <!-- Reproductor de audio nativo interactivo (00:00 - 01:26) -->
+        <div class="portada-player anim-hero-3" id="portada-player" aria-label="Reproductor de música">
+          <div class="pp-track" id="pp-track" role="slider" aria-label="Progreso de la canción" aria-valuemin="0" aria-valuemax="86" aria-valuenow="0" tabindex="0">
+            <div class="pp-track-fill" id="pp-track-fill"></div>
+            <div class="pp-track-thumb" id="pp-track-thumb"></div>
+          </div>
+
+          <div class="pp-controls">
+            <button type="button" class="pp-icon-btn pp-heart-btn" id="pp-heart-btn" aria-label="Me gusta">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </button>
+
+            <button type="button" class="pp-icon-btn" id="pp-prev-btn" aria-label="Reiniciar canción">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+              </svg>
+            </button>
+
+            <button type="button" class="pp-play-btn" id="pp-play-btn" aria-label="Reproducir o pausar música">
+              <svg class="pp-play-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M8 5v14l11-7z"/>
+              </svg>
+              <svg class="pp-pause-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+              </svg>
+            </button>
+
+            <button type="button" class="pp-icon-btn" id="pp-next-btn" aria-label="Volver al inicio">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+              </svg>
+            </button>
+
+            <button type="button" class="pp-icon-btn" id="pp-mute-btn" aria-label="Silenciar o activar sonido">
+              <svg class="pp-vol-on" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+              </svg>
+              <svg class="pp-vol-off" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <audio
+          id="bg-audio"
+          src="assets/audio/esto-es-amor.mp3"
+          preload="auto"
+          autoplay
+          playsinline
+        ></audio>
+      </section>
+
+      <!-- ==================== SECCIÓN 1: BIENVENIDA ==================== -->
+      <section
+        class="seccion sec-bienvenida"
+        id="sec-bienvenida"
+        aria-label="Mensaje de bienvenida"
+      >
+        <div class="crop-box bienvenida-bg">
+          <img
+            id="bienvenida-bg-img"
+            src="assets/media/bienvenida-acuario.jpg"
+            alt=""
+          />
+        </div>
+
+        <div class="bienvenida-card" data-reveal>
+          <img
+            id="bienvenida-papel-img"
+            class="bienvenida-papel-img"
+            src="assets/media/papel-bienvenida.png"
+            alt=""
+            aria-hidden="true"
+          />
+
+          <div class="bienvenida-texto" id="bienvenida-texto">
+            <p>Mis Quince Años</p>
+            <p>Empieza una nueva etapa llena de sueños, risas y momentos bonitos.</p>
+            <p>Me encantaría compartir contigo esta noche tan especial y hacerla inolvidable.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN 2: PADRES ==================== -->
+      <section
+        class="seccion sec-familia"
+        id="sec-familia"
+        aria-label="Padres"
+      >
+        <div class="crop-box familia-bg">
+          <img
+            id="familia-bg-img"
+            src="assets/media/familia-carnaval-noche.jpg"
+            alt=""
+          />
+        </div>
+
+        <div class="familia-vintage-veil" aria-hidden="true"></div>
+
+        <div class="familia-texto" id="familia-texto" data-reveal>
+          <p>Con la bendición de Dios y el amor de mis padres</p>
+          <p>David Sánchez Crisanto</p>
+          <p>Hellen I ALBURQUEQUE Fernández</p>
+          <p>tengo el honor de invitarte</p>
+          <p>a celebrar conmigo este día tan especial</p>
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN 3: CUENTA REGRESIVA ==================== -->
+      <section
+        class="seccion sec-countdown"
+        id="sec-countdown"
+        aria-label="Cuenta regresiva"
+      >
+        <div class="crop-box countdown-bg">
+          <img
+            id="countdown-bg-img"
+            src="assets/media/countdown-maracana.jpg"
+            alt=""
+          />
+        </div>
+
+        <div class="countdown-titulo-1" id="countdown-titulo-1" data-reveal>Días</div>
+        <div class="countdown-titulo-2" id="countdown-titulo-2" data-reveal data-reveal-delay="120">faltantes</div>
+
+        <div
+          class="countdown-widget"
+          id="countdown-widget"
+          role="timer"
+          aria-live="off"
+          data-reveal
+          data-reveal-delay="220"
+        >
+          <div class="cd-unit">
+            <span class="cd-value" id="cd-dias">00</span>
+            <span class="cd-label">DÍAS</span>
+          </div>
+          <div class="cd-unit cd-sep" aria-hidden="true">
+            <span class="cd-value">:</span>
+            <span class="cd-label">&nbsp;</span>
+          </div>
+          <div class="cd-unit">
+            <span class="cd-value" id="cd-horas">00</span>
+            <span class="cd-label">HORAS</span>
+          </div>
+          <div class="cd-unit cd-sep" aria-hidden="true">
+            <span class="cd-value">:</span>
+            <span class="cd-label">&nbsp;</span>
+          </div>
+          <div class="cd-unit">
+            <span class="cd-value" id="cd-minutos">00</span>
+            <span class="cd-label">MINUTOS</span>
+          </div>
+          <div class="cd-unit cd-sep" aria-hidden="true">
+            <span class="cd-value">:</span>
+            <span class="cd-label">&nbsp;</span>
+          </div>
+          <div class="cd-unit">
+            <span class="cd-value" id="cd-segundos">00</span>
+            <span class="cd-label">SEGUNDOS</span>
+          </div>
+        </div>
+
+        <div class="countdown-fecha" id="countdown-fecha" data-reveal data-reveal-delay="300">
+          <span>Fecha:</span>
+          <span>17 de diciembre 26</span>
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN 4: ITINERARIO ==================== -->
+      <section
+        class="seccion sec-itinerario"
+        id="sec-itinerario"
+        aria-label="Itinerario"
+      >
+        <div class="crop-box itinerario-bg-top" aria-hidden="true">
+          <img
+            id="itinerario-bg-top-img"
+            src="assets/media/MAHNKOzoqf4.png"
+            alt=""
+          />
+        </div>
+        <div class="crop-box itinerario-bg-bottom" aria-hidden="true">
+          <img
+            id="itinerario-bg-bottom-img"
+            src="assets/media/MAHNKOzoqf4.png"
+            alt=""
+          />
+        </div>
+
+        <h2 class="itinerario-titulo" id="itinerario-titulo" data-reveal>Itinerario</h2>
+
+        <div class="itinerario-lista" id="itinerario-lista"></div>
+      </section>
+
+      <!-- ==================== SECCIÓN 5: UBICACIÓN ==================== -->
+      <section
+        class="seccion sec-ubicacion clickable-section"
+        id="sec-ubicacion"
+        aria-label="Ubicación del evento"
+      >
+        <a
+          id="ubicacion-link"
+          class="ubicacion-link"
+          href="https://www.google.com/maps/place/Fabrizzio+P%26G/@-4.8972495,-80.6963121,18.5z/data=!4m6!3m5!1s0x9035fbaaeca9552d:0xa401602df1222406!8m2!3d-4.8969029!4d-80.6959244!16s%2Fg%2F11rgvd03sb?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div class="crop-box ubicacion-bg">
+            <img
+              id="ubicacion-bg-img"
+              src="assets/media/ubicacion-fabrizzio.jpg"
+              alt="Ubicación: EX Fabrizzio P&G (San Juan Bosco 675, Sullana)"
+            />
+          </div>
+          <img
+            id="ubicacion-hand-img"
+            class="ubicacion-hand click-hand"
+            src="assets/media/MAEwp32l0vA.png"
+            alt="Abrir ubicación en Google Maps"
+          />
+          <div class="ubicacion-hint" data-reveal>
+            <svg class="ubicacion-pin-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+            </svg>
+            <span id="ubicacion-hint-text">Toca para abrir en Google Maps</span>
+          </div>
+        </a>
+      </section>
+
+      <!-- ==================== SECCIÓN 6: DRESS CODE ==================== -->
+      <section
+        class="seccion sec-dresscode"
+        id="sec-dresscode"
+        aria-label="Código de vestimenta"
+      >
+        <div class="dc-container">
+          <h2 class="dc-titulo" id="dc-titulo" data-reveal>Dress Code</h2>
+          <p class="dc-estilo" id="dc-estilo" data-reveal data-reveal-delay="80">Sport Elegante</p>
+
+          <div class="dc-detalles" data-reveal data-reveal-delay="140">
+            <p class="dc-linea" id="dc-mujeres">Mujeres: Sport elegante</p>
+            <p class="dc-linea" id="dc-varones">Varones: Jean y camisa</p>
+          </div>
+
+          <div class="dc-reservados" aria-label="Colores reservados" data-reveal data-reveal-delay="200">
+            <p class="dc-reservados-titulo" id="dc-reservados-titulo">
+              Colores reservados (no vestir)
+            </p>
+            <div class="dc-swatches" id="dc-swatches"></div>
+          </div>
+
+          <div class="dc-ilustracion-wrap" data-reveal data-reveal-delay="240">
+            <img
+              id="dresscode-bg-img"
+              class="dc-ilustracion"
+              src="assets/media/dresscode-sport-elegante.jpg"
+              alt="Dress Code Sport Elegante"
+            />
+          </div>
+
+          <div class="dc-posdata" data-reveal data-reveal-delay="280">
+            <span class="dc-posdata-label" id="dc-posdata-label">Posdata:</span>
+            <span class="dc-posdata-texto" id="dc-posdata-texto"
+              >Ven con tu mejor outfit y no olvides traer tu ropa de baño para
+              disfrutar de la piscina.</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN 7: CONFIRMAR ASISTENCIA ==================== -->
+      <section
+        class="seccion sec-confirmar"
+        id="sec-confirmar"
+        aria-label="Confirmar asistencia"
+      >
+        <div class="crop-box confirmar-bg" id="confirmar-plaque-area">
+          <img
+            id="confirmar-bg-img"
+            src="assets/media/MAHJsuXV7ts.png"
+            alt="Confirmar asistencia aquí"
+          />
+        </div>
+
+        <form
+          class="confirmar-form"
+          id="confirmar-form"
+          novalidate
+          aria-label="Formulario de confirmación de asistencia"
+          data-reveal
+        >
+          <div class="confirmar-field">
+            <label class="confirmar-label" for="rsvp-nombre"
+              >Nombre y apellidos</label
+            >
+            <input
+              type="text"
+              id="rsvp-nombre"
+              name="nombre"
+              class="confirmar-input"
+              placeholder="Ingresa tu nombre completo"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <div class="confirmar-field">
+            <label class="confirmar-label" for="rsvp-dni">DNI</label>
+            <input
+              type="text"
+              id="rsvp-dni"
+              name="dni"
+              class="confirmar-input"
+              placeholder="8 dígitos"
+              inputmode="numeric"
+              maxlength="8"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <p class="confirmar-feedback" id="rsvp-feedback" aria-live="polite"></p>
+
+          <button type="submit" class="confirmar-btn">
+            <svg
+              class="confirmar-wa-icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                fill="currentColor"
+                d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.81 14.08c-.24.68-1.42 1.31-1.97 1.39-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.08.15.13.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.3.15.47.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.12.08.72-.16 1.4z"
+              />
+            </svg>
+            <span>Confirmar por WhatsApp</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- ==================== SECCIÓN 8: REGALO + DESPEDIDA ==================== -->
+      <section
+        class="seccion sec-regalo"
+        id="sec-regalo"
+        aria-label="Regalo y mensaje final"
+      >
+        <button
+          type="button"
+          id="regalo-trigger"
+          class="regalo-area clickable-section"
+          aria-haspopup="dialog"
+          aria-controls="regalo-modal"
+        >
+          <div class="crop-box regalo-bg">
+            <img
+              id="regalo-bg-img"
+              src="assets/media/regalo-cristo.jpg"
+              alt="Cristo Redentor"
+            />
+          </div>
+
+          <img
+            id="regalo-hand-img"
+            class="regalo-hand click-hand"
+            src="assets/media/MAEwp32l0vA.png"
+            alt="Ver datos para colaborar con el regalo"
+          />
+
+          <div class="crop-box regalo-papel" aria-hidden="true">
+            <img
+              id="regalo-papel-img"
+              src="assets/media/papel-regalo.png"
+              alt=""
+            />
+          </div>
+
+          <div class="regalo-texto" id="regalo-texto">
+            Si deseas colaborar con mi regalo, dar clic aquí
+          </div>
+        </button>
+
+        <div class="despedida-bloque" data-reveal>
+          <div class="despedida-titulo" id="despedida-titulo">
+            ¡ tu presencia es importante para nosotros!
+          </div>
+          <div class="despedida-subtitulo" id="despedida-subtitulo">
+            Te esperamos
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN 9: COLABORADORES SIMBÓLICOS ==================== -->
+      <footer
+        class="seccion sec-colaboradores"
+        id="sec-colaboradores"
+        aria-label="Producción y música del evento"
+        data-reveal
+      >
+        <div class="colab-divider" aria-hidden="true">
+          <span class="colab-line"></span>
+          <span class="colab-diamond"></span>
+          <span class="colab-line"></span>
+        </div>
+
+        <p class="colab-titulo" id="colab-titulo">Producción &amp; Música</p>
+
+        <div class="colab-grid" id="colab-grid"></div>
+      </footer>
+    </main>
+
+    <!-- ==================== MODAL ELEGANTE DE REGALO (YAPE + BBVA) ==================== -->
+    <div
+      class="regalo-modal-backdrop"
+      id="regalo-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="rm-titulo"
+      hidden
+    >
+      <div class="regalo-modal-card">
+        <img
+          id="rm-bg-img"
+          class="rm-bg"
+          src="assets/media/regalo-modal-fondo.jpg"
+          alt=""
+          aria-hidden="true"
+        />
+
+        <button
+          type="button"
+          class="rm-close"
+          id="rm-close-btn"
+          aria-label="Cerrar ventana"
+        >
+          &times;
+        </button>
+
+        <div class="rm-content">
+          <h3 class="rm-titulo" id="rm-titulo">Lluvia de Sobres</h3>
+          <p class="rm-subtitulo" id="rm-subtitulo">
+            Tu presencia es mi mayor alegría, pero si deseas tener un detalle conmigo:
+          </p>
+
+          <!-- Bloque Yape QR -->
+          <div class="rm-glass-box rm-yape-box">
+            <span class="rm-badge rm-badge--yape">Yape</span>
+            <div class="rm-qr-frame">
+              <img
+                id="rm-qr-img"
+                class="rm-qr-img"
+                src="assets/media/yape-qr.jpg"
+                alt="Código QR de Yape"
+              />
+            </div>
+            <p class="rm-qr-hint">Escanea el código QR desde tu app Yape</p>
+          </div>
+
+          <!-- Bloque Cuenta BBVA Soles + CCI con botón copiar -->
+          <div class="rm-glass-box rm-bank-box">
+            <span class="rm-badge rm-badge--bbva" id="rm-banco-titulo"
+              >Cuenta BBVA Soles</span
+            >
+
+            <div class="rm-account-row">
+              <div class="rm-account-info">
+                <span class="rm-account-label">N° de Cuenta</span>
+                <span class="rm-account-num" id="rm-cuenta"
+                  >0011-0274-0200683677</span
+                >
+              </div>
+              <button
+                type="button"
+                class="rm-copy-btn"
+                id="rm-copy-cuenta"
+                data-copy-target="rm-cuenta"
+              >
+                Copiar
+              </button>
+            </div>
+
+            <div class="rm-account-divider" aria-hidden="true"></div>
+
+            <div class="rm-account-row">
+              <div class="rm-account-info">
+                <span class="rm-account-label">CCI Interbancario</span>
+                <span class="rm-account-num" id="rm-cci"
+                  >01127400020068367785</span
+                >
+              </div>
+              <button
+                type="button"
+                class="rm-copy-btn"
+                id="rm-copy-cci"
+                data-copy-target="rm-cci"
+              >
+                Copiar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botón flotante discreto para controlar la música desde cualquier sección -->
+    <button
+      type="button"
+      class="music-fab"
+      id="music-fab"
+      aria-label="Reproducir o pausar música de fondo"
+      title="Música"
+    >
+      <svg class="music-fab-icon music-fab-icon--note" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+      </svg>
+      <svg class="music-fab-icon music-fab-icon--pause" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+      </svg>
+    </button>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
