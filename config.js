@@ -15,7 +15,7 @@ window.INVITACION_CONFIG = {
     titulo: "Hellen Lucero",
     subtitulo: "Mis XV Años",
     mensaje:
-      "Esa noche los pequeños descansan y los grandes bailan. Te agradecemos que dejes a los peques en casa.",
+      "Los peques de la casa son lo máximo, pero este será un día largo y pensado para quienes pueden desvelarse. ¡Los esperamos con muchas ganas!",
     textoBoton: "Continuar",
   },
 
