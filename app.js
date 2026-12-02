@@ -19,7 +19,6 @@
 
   const avisoCfg = cfg.avisoAdultos || { activo: true };
   const entryModalEnabled = Boolean(adultosModal && avisoCfg.activo !== false);
-  let onEntryModalContinue = null;
 
   if (adultosModal) {
     if (entryModalEnabled) {
@@ -30,27 +29,24 @@
       if (amMensaje && avisoCfg.mensaje) amMensaje.textContent = avisoCfg.mensaje;
       if (amBtnLabel && avisoCfg.textoBoton) amBtnLabel.textContent = avisoCfg.textoBoton;
 
-      adultosModal.hidden = false;
-      document.body.classList.add("has-entry-modal");
-      window.scrollTo(0, 0);
-
+      // El aviso aparece casi al final: cuando el invitado llega a la sección de confirmar asistencia
+      let entryShown = false;
       let isClosingEntry = false;
+
+      const openEntryModal = () => {
+        if (entryShown) return;
+        entryShown = true;
+        adultosModal.hidden = false;
+        document.body.classList.add("has-adultos-modal");
+      };
+
       const closeEntryModal = () => {
         if (isClosingEntry) return;
         isClosingEntry = true;
-
-        // Inicia la música sincronizada con el gesto del botón "Continuar"
-        if (typeof onEntryModalContinue === "function") {
-          onEntryModalContinue();
-        }
-
         adultosModal.classList.add("is-closing");
-
-        // Libera el scroll y dispara la animación de entrada de la portada
         setTimeout(() => {
-          document.body.classList.remove("has-entry-modal");
+          document.body.classList.remove("has-adultos-modal");
         }, 120);
-
         setTimeout(() => {
           adultosModal.hidden = true;
           adultosModal.classList.remove("is-closing");
@@ -60,9 +56,37 @@
       if (amContinueBtn) {
         amContinueBtn.addEventListener("click", closeEntryModal);
       }
+
+      const triggerSection =
+        document.getElementById("sec-confirmar") ||
+        document.getElementById("sec-regalo");
+
+      if (triggerSection && "IntersectionObserver" in window) {
+        const entryObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                openEntryModal();
+                entryObserver.disconnect();
+              }
+            });
+          },
+          { threshold: 0.35 }
+        );
+        entryObserver.observe(triggerSection);
+      } else if (triggerSection) {
+        const onScrollCheck = () => {
+          const r = triggerSection.getBoundingClientRect();
+          if (r.top < window.innerHeight * 0.65) {
+            openEntryModal();
+            window.removeEventListener("scroll", onScrollCheck);
+          }
+        };
+        window.addEventListener("scroll", onScrollCheck, { passive: true });
+      }
     } else {
       adultosModal.hidden = true;
-      document.body.classList.remove("has-entry-modal");
+      document.body.classList.remove("has-adultos-modal");
     }
   }
 
@@ -244,17 +268,7 @@
       }
     }
 
-    if (entryModalEnabled) {
-      // Espera al clic en "Continuar" del modal inicial para arrancar la música con gesto válido en iOS/Android
-      onEntryModalContinue = () => {
-        if (!userPaused && bgAudio.paused) {
-          bgAudio.currentTime = startSec;
-          bgAudio.volume = 1;
-          bgAudio.play().then(syncPlayerUI).catch(() => {});
-        }
-      };
-      syncPlayerUI();
-    } else if (document.readyState === "complete") {
+    if (document.readyState === "complete") {
       attemptAutoplay();
     } else {
       window.addEventListener("load", attemptAutoplay, { once: true });
